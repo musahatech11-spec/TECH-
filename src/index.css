@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  :root {
+    --yellow-bg-top: #fef08a;
+    --yellow-bg-mid: #facc15;
+    --yellow-bg-bot: #eab308;
+    --yellow-surface: #fef9c3;
+    --yellow-card: #fde047;
+    --yellow-border: #ca8a04;
+    --yellow-deep: #854d0e;
+    --ink-dark: #111827;
+    --ink-muted: #374151;
+    --tz-green: #16a34a;
+    --tz-blue: #0284c7;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    color: var(--ink-dark);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background: linear-gradient(
+      180deg,
+      var(--yellow-bg-top) 0%,
+      var(--yellow-bg-mid) 48%,
+      var(--yellow-bg-bot) 100%
+    );
+    color: var(--ink-dark);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tz-top-bar {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #16a34a 0%,
+    #16a34a 28%,
+    #fef08a 28%,
+    #fef08a 33%,
+    #0f172a 33%,
+    #0f172a 67%,
+    #fef08a 67%,
+    #fef08a 72%,
+    #0284c7 72%,
+    #0284c7 100%
+  );
+}
+
+.tz-card-bar {
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    #16a34a 0%,
+    #16a34a 28%,
+    #facc15 28%,
+    #facc15 34%,
+    #111827 34%,
+    #111827 66%,
+    #facc15 66%,
+    #facc15 72%,
+    #0284c7 72%,
+    #0284c7 100%
+  );
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  .tin-print-root,
+  .tin-print-root *,
+  .a4-print-root,
+  .a4-print-root *,
+  .nida-print-root,
+  .nida-print-root * {
+    visibility: visible !important;
+  }
+
+  .nida-side-label {
+    display: none !important;
+  }
+
+  .tin-print-root,
+  .a4-print-root {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 794px !important;
+    height: 1123px !important;
+    margin: 0 auto !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+
+  .nida-print-root {
+    position: fixed !important;
+    inset: 0 !important;
+    padding: 12mm !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 14mm !important;
+    background: #ffffff !important;
+  }
+
+  .nida-card-print {
+    box-shadow: none !important;
+    border: 1px solid #94a3b8 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

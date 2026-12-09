@@ -1,0 +1,6 @@
+{
+  "name": "TECH HUB SERVICES DESK 1",
+  "description": "Kituo cha huduma za kidijitali na kiufundi Tanzania — maombi ya huduma, usimamizi wa tokeni, na msaada wa haraka.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
